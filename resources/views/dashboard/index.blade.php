@@ -2,10 +2,11 @@
 
 @section('title', __('Dashboard'))
 @section('page-title')
-    {{ __('Good') }} {{ now()->hour < 12 ? __('morning') : (now()->hour < 17 ? __('afternoon') : __('evening')) }}, {{ explode(' ', auth()->user()->name)[0] }}
+    {{ __('Welcome') }}, {{ auth()->user()->name }}
 @endsection
 
 @section('content')
+{{-- Customize bar removed for cleaner dashboard layout
 <div class="d-flex justify-content-end mb-3">
     <div class="dropdown">
         <button class="btn btn-ghost-secondary btn-sm" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-label="{{ __('Customize Dashboard') }}">
@@ -47,6 +48,7 @@
         </div>
     </div>
 </div>
+--}}
 
 <!-- Primary KPI Cards -->
 <div data-widget-section="kpi-cards">

@@ -721,7 +721,7 @@
         });
     })();
     </script>
-    {{-- Quick-Add FAB --}}
+    {{-- Quick-Add FAB disabled
     @auth
     <style>
         #quick-add-fab .btn-primary { transition: transform 0.2s ease, box-shadow 0.2s ease; }
@@ -750,6 +750,7 @@
         </div>
     </div>
     @endauth
+    --}}
     <div class="modal modal-blur fade" id="keyboard-shortcuts-modal" tabindex="-1">
         <div class="modal-dialog modal-sm modal-dialog-centered">
             <div class="modal-content">

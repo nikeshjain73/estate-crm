@@ -37,14 +37,9 @@ if ('serviceWorker' in navigator) {
 var deferredInstallPrompt = null;
 
 window.addEventListener('beforeinstallprompt', function(e) {
-    // Prevent the default mini-infobar
+    // Prevent the default mini-infobar / install banner
     e.preventDefault();
     deferredInstallPrompt = e;
-
-    // Check if user has previously dismissed the prompt
-    if (localStorage.getItem('pwa-install-dismissed')) return;
-
-    showInstallBanner();
 });
 
 function showInstallBanner() {
