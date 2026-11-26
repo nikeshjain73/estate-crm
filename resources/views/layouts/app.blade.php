@@ -124,7 +124,16 @@
                             </a>
                         </li>
 
-                        @if(auth()->user()->canManageLeads())
+                        @php
+                            $currentUser = auth()->user();
+                            $isCustomRole = $currentUser->isCustomRole();
+                            $canViewProperties = $isCustomRole ? $currentUser->hasPermission('properties.view') : !$currentUser->isDispositionAgent();
+                            $canViewDeals = $isCustomRole ? $currentUser->hasPermission('deals.view') : !$currentUser->isFieldScout();
+                            $canViewCalendar = $isCustomRole ? $currentUser->hasPermission('calendar.view') : !$currentUser->isFieldScout();
+                            $canViewActivities = $isCustomRole ? ($currentUser->canManageLeads() || $currentUser->hasPermission('deals.view') || $currentUser->hasPermission('properties.view')) : !$currentUser->isFieldScout();
+                        @endphp
+
+                        @if($currentUser->canManageLeads())
                         <li class="nav-item {{ request()->is('leads*') ? 'active' : '' }}">
                             <a class="nav-link" href="{{ route('leads.index') }}">
                                 <span class="nav-link-icon">
@@ -135,7 +144,7 @@
                         </li>
                         @endif
 
-                        @if(($businessMode ?? 'wholesale') === 'realestate')
+                        @if(($businessMode ?? 'wholesale') === 'realestate' && $canViewProperties)
                         <li class="nav-item {{ request()->is('listings*') ? 'active' : '' }}">
                             <a class="nav-link" href="{{ route('listings.index') }}">
                                 <span class="nav-link-icon">
@@ -146,7 +155,7 @@
                         </li>
                         @endif
 
-                        @unless(auth()->user()->isDispositionAgent())
+                        @if($canViewProperties)
                         <li class="nav-item {{ request()->is('properties*') ? 'active' : '' }}">
                             <a class="nav-link" href="{{ route('properties.index') }}">
                                 <span class="nav-link-icon">
@@ -155,9 +164,9 @@
                                 <span class="nav-link-title">{{ __('Properties') }}</span>
                             </a>
                         </li>
-                        @endunless
+                        @endif
 
-                        @if(($businessMode ?? 'wholesale') === 'realestate')
+                        @if(($businessMode ?? 'wholesale') === 'realestate' && $canViewProperties)
                         <li class="nav-item {{ request()->is('showings*') ? 'active' : '' }}">
                             <a class="nav-link" href="{{ route('showings.index') }}">
                                 <span class="nav-link-icon">
@@ -176,7 +185,7 @@
                         </li>
                         @endif
 
-                        @unless(auth()->user()->isFieldScout())
+                        @if($canViewDeals)
                         <li class="nav-item {{ request()->is('pipeline*') ? 'active' : '' }}">
                             <a class="nav-link" href="{{ route('pipeline') }}">
                                 <span class="nav-link-icon">
@@ -185,9 +194,9 @@
                                 <span class="nav-link-title">{{ ($businessMode ?? 'wholesale') === 'realestate' ? __('Transactions') : __('Pipeline') }}</span>
                             </a>
                         </li>
-                        @endunless
+                        @endif
 
-                        @if(auth()->user()->canManageBuyers())
+                        @if($currentUser->canManageBuyers())
                         <li class="nav-item {{ request()->is('buyers*') ? 'active' : '' }}">
                             <a class="nav-link" href="{{ route('buyers.index') }}">
                                 <span class="nav-link-icon">
@@ -198,7 +207,7 @@
                         </li>
                         @endif
 
-                        @unless(auth()->user()->isFieldScout())
+                        @if($canViewCalendar)
                         <li class="nav-item {{ request()->is('calendar*') ? 'active' : '' }}">
                             <a class="nav-link" href="{{ route('calendar.index') }}">
                                 <span class="nav-link-icon">
@@ -207,9 +216,9 @@
                                 <span class="nav-link-title">{{ __('Calendar') }}</span>
                             </a>
                         </li>
-                        @endunless
+                        @endif
 
-                        @unless(auth()->user()->isFieldScout())
+                        @if($canViewActivities)
                         <li class="nav-item {{ request()->is('activities*') ? 'active' : '' }}">
                             <a class="nav-link" href="{{ route('activities.index') }}">
                                 <span class="nav-link-icon">
@@ -218,7 +227,7 @@
                                 <span class="nav-link-title">{{ __('Activity Feed') }}</span>
                             </a>
                         </li>
-                        @endunless
+                        @endif
 
                         @if(auth()->user()->isAdmin())
                         {{-- ── MARKETING ───────────────────────────── --}}

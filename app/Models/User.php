@@ -146,11 +146,22 @@ class User extends Authenticatable
         return $this->hasRole('buyers_agent');
     }
 
+    public function isCustomRole(): bool
+    {
+        return $this->role && !$this->role->is_system;
+    }
+
     /**
      * Check if user can access lead management.
      */
     public function canManageLeads(): bool
     {
+        if ($this->isCustomRole()) {
+            return $this->hasPermission('leads.view')
+                || $this->hasPermission('leads.create')
+                || $this->hasPermission('leads.edit');
+        }
+
         return $this->isAdmin() || $this->isAgent() || $this->isAcquisitionAgent() || $this->isListingAgent();
     }
 
@@ -159,6 +170,12 @@ class User extends Authenticatable
      */
     public function canManageBuyers(): bool
     {
+        if ($this->isCustomRole()) {
+            return $this->hasPermission('buyers.view')
+                || $this->hasPermission('buyers.create')
+                || $this->hasPermission('buyers.edit');
+        }
+
         return $this->isAdmin() || $this->isDispositionAgent() || $this->isBuyersAgent();
     }
 }
