@@ -52,7 +52,7 @@ class SettingsController extends Controller
         $modeRoles = \App\Services\BusinessModeService::isRealEstate($tenant)
             ? \App\Services\BusinessModeService::REALESTATE_ROLES
             : \App\Services\BusinessModeService::WHOLESALE_ROLES;
-        $roles = $roles->filter(fn($role) => in_array($role->name, $modeRoles));
+        $roles = $roles->filter(fn($role) => !$role->is_system || in_array($role->name, $modeRoles));
         $leadSourceCosts = LeadSourceCost::where('tenant_id', $tenant->id)->pluck('monthly_budget', 'lead_source');
         $webhooks = \App\Models\Webhook::where('tenant_id', $tenant->id)->latest()->get();
         $updateManager = app(UpdateManagerService::class);

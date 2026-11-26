@@ -282,7 +282,7 @@
                     <div class="col-md-2">
                         <select name="role_id" class="form-select" required>
                             @foreach($roles as $role)
-                                <option value="{{ $role->id }}">{{ __(ucwords(str_replace('_', ' ', $role->name))) }}</option>
+                                <option value="{{ $role->id }}">{{ $role->display_name ?: __(ucwords(str_replace('_', ' ', $role->name))) }}</option>
                             @endforeach
                         </select>
                     </div>
